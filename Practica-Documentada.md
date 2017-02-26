@@ -113,7 +113,6 @@ añadir la funcion unset conforme las variables no se van a usar mas, cambiar bu
 >
 
 ### Servidor en el que tenemos instalado TRAPdf
-Cambios en windows priorizar el rendimiento en todas las opciones de windows desabilitar
-la mayor parte de las caracteristicas de windows, usar el mismo directorio para xampp y github para una actualizacion
-de la web inmediata, instalacion de prio para guardar la prioridad alta dada a los procesos que usan las herramientas de
-TRAPdf, poner un wallpaper bastante chanelante y un nombre cool al servidor.
+lo instalamos en windows 7 en xampp porque en server no funciona bien php ni aunque lo instales de 1000 maneras. Cambios en windows: priorizar el rendimiento en todas los servicios apache, PdfToHtml por encima de las aplicaiones en primer plano. desabilitar la mayor parte de las caracteristicas de windows, usar el mismo directorio para xampp y github para una actualizacion de la web inmediata, instalacion de prio para guardar la prioridad alta dada a los procesos que usan las herramientas de TRAPdf, en las opciones avanzadas de windows configurarlo todo para priorizar rendimiento.
+![server](https://github.com/jvbvalera/TRAPdf/blob/master/img/servidor.PNG)
+
