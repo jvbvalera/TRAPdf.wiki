@@ -107,3 +107,10 @@ $page++;
 while ($page <= $total_pages);
 ```
 ### Optimizaciones en la velocidad del codigo
+
+https://www.emezeta.com/articulos/funciones-php-optimizar-codigo
+
+añadir unset conforme las variables no se van a usar mas.
+cambiar bucle while por do-while.
+sustituir todas las comillas dobles por simples
+uso de funciones de benchmark
