@@ -41,3 +41,58 @@ $p = $tr->translate($p);
 ```
 ### HTML -> PDF
 
+Esta fue una de las partes mas complicadas pues todas las clases que probábamos no componían bien el css de el html traducido, probamos muchas: FPDF, TCPDF, Dompdf, etc... al final despues muchas horas encontramos <https://github.com/mikehaertl/phpwkhtmltopdf> que encajaba a la perfección en nuestra pagina respetando el css.
+
+```
+// La configuración inicial es un poco liosa pero no hay que tocar nada es para que sepa donde esta sus librerías ignorar
+// advertencias dar permiso de shell y demas
+use mikehaertl\wkhtmlto\Pdf;
+$pdf2 = new Pdf(array(
+    'binary' => 'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe',
+    'ignoreWarnings' => true,
+    'commandOptions' => array(
+        'useExec' => true,      // Can help if generation fails without a useful error message
+        'procEnv' => array(
+            // Check the output of 'locale' on your system to find supported languages
+            'LANG' => 'en_US.utf-8',
+        ),
+    ),
+));
+// mete la salida traducida en un archivo HTML, uno por cada pagina
+file_put_contents('translated' . $page . '.html', $html2);
+// añade una pagina pdf a la variable que compone el pdf
+$pdf2->addPage('localhost/TRAPdf/translated' . $page . '.html');
+// descarga el archivo pdf automaticamente
+$pdf2->send('translated-' . $_FILES['src-pdf']['name'])
+```
+
+### Problemas con el traductor
+al traducir un html con todas las etiquetas, google lo interpreta todo como texto y estropeaba las etiquetas porque intentaba traducirlas para eso usamos una solución un poco liosa y que explicaremos paso a paso pero que en teoria es converitr el html en DOM y buscar las etiquetas p, traducirlas y reemplazarlas. Primero convertimos las etiquetas br a AAAA porque son las unicas que estan dentro de las etiquetas p y google las traduciría 
+```
+$html = str_replace('<br>', ' AAAA ', $html);
+
+```
+creamos un documento DOM y cargamos en el HTML
+```
+$dom = new DOMDocument;
+$dom->loadHTML('<?xml version="1.0" encoding="UTF-8"?>' . $html); 
+```
+buscamos las etiquetas p en el html y las metemos en un array
+```
+$b = $dom->getElementsByTagName('p');
+```
+Y por cada etiqueta p hace una traducción de lo que contiene y la reemplaza en el DOM
+```
+foreach ($b as $p)
+{
+    $tr = new TranslateClient(null, $_POST["lang"]);
+    $p->nodeValue = $tr->translate($p->nodeValue);
+}
+```
+guardamos el DOM en una variable como HTML y volvemos a convertir las AAAA en br
+```
+$html2 = $dom->saveHTML();
+$html2 = str_replace('AAAA', ' <br> ', $html2);
+```
+
+### Como traducir varias paginas
