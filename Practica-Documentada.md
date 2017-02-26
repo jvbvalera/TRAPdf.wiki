@@ -96,3 +96,14 @@ $html2 = str_replace('AAAA', ' <br> ', $html2);
 ```
 
 ### Como traducir varias paginas
+para hacer la traducción de varias paginas hay que hacer un bucle que vaya sacando el texto de cada pagina lo traduce como hemos visto antes crea un archivo HTML y añade la pagina al pdf mientras que la pagina que va sea menor o igual que el numero de paginas del documento pdf.
+```
+$page='1';
+do
+{
+// aquí iría todo el proceso mencionado antes que es bastante largo y se puede ver en el engine.php 
+$page++;
+}
+while ($page <= $total_pages);
+```
+### Optimizaciones en la velocidad del codigo
