@@ -111,3 +111,9 @@ while ($page <= $total_pages);
 
 añadir la funcion unset conforme las variables no se van a usar mas, cambiar bucle while por do-while que son mas rapidos, sustituir todas las comillas dobles por simple, uso de funciones de benchmark para ver cuanto tiempo duraba el proceso. todo estos consejos los sacamos de: <https://www.emezeta.com/articulos/funciones-php-optimizar-codigo
 >
+
+### Servidor en el que tenemos instalado TRAPdf
+Cambios en windows priorizar el rendimiento en todas las opciones de windows desabilitar
+la mayor parte de las caracteristicas de windows, usar el mismo directorio para xampp y github para una actualizacion
+de la web inmediata, instalacion de prio para guardar la prioridad alta dada a los procesos que usan las herramientas de
+TRAPdf, poner un wallpaper bastante chanelante y un nombre cool al servidor.
